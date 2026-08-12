@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: phd-tracker-api
+    runtime: python
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn run:app
+    envVars:
+      - key: FLASK_ENV
+        value: production
+      - key: SECRET_KEY
+        generateValue: true
+      - key: FRONTEND_URL
+        value: https://phd-tracker-public.vercel.app
